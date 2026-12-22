@@ -1,0 +1,254 @@
+:root {
+  --navy: #0f1f3d;
+  --navy-2: #182c52;
+  --amber: #f5a524;
+  --amber-dark: #d98a0b;
+  --blue: #3f7fd1;
+  --ink: #16213a;
+  --muted: #5b6579;
+  --bg: #f4f6fb;
+  --line: #dfe4ee;
+  --ok: #1f8a5b;
+  --bad: #c0392b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Manrope", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+h1, h2, h3 { margin-top: 0; }
+
+/* ---------- Header ---------- */
+.site-header { background: var(--navy); color: #fff; }
+.site-header .inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 19px;
+  color: #fff;
+  text-decoration: none;
+}
+.brand svg { width: 28px; height: 28px; fill: var(--amber); }
+.nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.nav a {
+  padding: 8px 12px;
+  color: #c9d3e8;
+  text-decoration: none;
+  font-size: 15px;
+  border-bottom: 2px solid transparent;
+}
+.nav a:hover { color: #fff; }
+.nav a.active { color: #fff; border-bottom-color: var(--amber); }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--navy); color: #c9d3e8; margin-top: 48px; }
+.site-footer .inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: space-between;
+}
+.site-footer h4 { margin: 0 0 10px; color: #fff; }
+.site-footer a {
+  display: block;
+  color: #c9d3e8;
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+.site-footer a:hover { color: var(--amber); }
+.site-footer p { margin: 0; font-size: 14px; max-width: 260px; }
+.copyright {
+  text-align: center;
+  font-size: 13px;
+  padding: 14px 16px 20px;
+  border-top: 1px solid var(--navy-2);
+}
+
+/* ---------- Home hero ---------- */
+.hero {
+  background:
+    radial-gradient(circle at 88% 15%, rgba(245, 165, 36, 0.22), transparent 45%),
+    radial-gradient(circle at 8% 90%, rgba(63, 127, 209, 0.25), transparent 40%),
+    var(--navy);
+  color: #fff;
+  padding: 56px 16px 64px;
+}
+.hero-inner { max-width: 760px; margin: 0 auto; text-align: center; }
+.hero h1 {
+  font-size: clamp(32px, 6vw, 52px);
+  line-height: 1.1;
+  margin: 0 0 12px;
+  font-weight: 800;
+}
+.hero h1 span { color: var(--amber); }
+.hero p { color: #c9d3e8; margin: 0 0 26px; font-size: 18px; }
+
+.search-bar {
+  display: flex;
+  background: #fff;
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+.search-bar input {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  border: none;
+  margin: 0;
+  padding: 14px 16px;
+  font-size: 17px;
+  background: transparent;
+  outline: none;
+  color: var(--ink);
+}
+.search-bar button {
+  background: var(--amber);
+  color: var(--navy);
+  font-weight: 800;
+  padding: 0 26px;
+  border-radius: 10px;
+}
+.search-bar button:hover { background: var(--amber-dark); }
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+/* ---------- Buttons ---------- */
+button, .btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+button:hover, .btn:hover { background: var(--navy-2); }
+.btn.amber { background: var(--amber); color: var(--navy); }
+.btn.amber:hover { background: var(--amber-dark); }
+.btn.ghost { background: transparent; color: #fff; border: 2px solid #fff; padding: 8px 16px; }
+.btn.ghost:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* ---------- Sections and cards ---------- */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16px;
+}
+.section-head h2 { margin: 0; }
+.section-head a { color: var(--blue); font-weight: 600; text-decoration: none; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 6px rgba(15, 31, 61, 0.05);
+}
+.grid .card { margin-bottom: 0; }
+.card.type-Lost { border-left-color: var(--amber); }
+.card.type-Found { border-left-color: var(--blue); }
+.card.returned { opacity: 0.6; }
+.card h3 { margin: 10px 0 6px; }
+.card p { margin: 0; color: var(--muted); }
+.meta { color: var(--muted); font-size: 14px; margin: 8px 0 10px; }
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-right: 6px;
+}
+.Lost { background: var(--amber); color: var(--navy); }
+.Found { background: var(--blue); color: #fff; }
+.Active { background: transparent; color: var(--navy); border: 1px solid var(--navy); }
+.Returned { background: #8a93a6; color: #fff; }
+
+/* ---------- Forms and filters (used by the other pages) ---------- */
+label { display: block; margin-top: 14px; font-weight: 600; }
+input, select, textarea {
+  width: 100%;
+  padding: 11px;
+  margin-top: 4px;
+  border: 1px solid #c5ccdb;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  background: #fff;
+  color: var(--ink);
+}
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--amber);
+  border-color: var(--amber);
+}
+.form-box {
+  max-width: 480px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--amber);
+  border-radius: 12px;
+  padding: 24px;
+}
+.filters { display: flex; gap: 8px; margin: 12px 0 20px; }
+.filters button {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid #c5ccdb;
+}
+.filters button.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+#message { margin-top: 16px; font-weight: 600; }
+.ok { color: var(--ok); }
+.error { color: var(--bad); }
